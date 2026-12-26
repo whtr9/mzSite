@@ -45,6 +45,7 @@ html {
     font-family: var(--font-main);
     font-size: 16px;
     line-height: 1.45;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
 }
 
@@ -102,6 +103,29 @@ a {
 
 .header-primary {
     min-width: 0;
+}
+
+.site-nav {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 14px;
+}
+
+.nav-link {
+    font-size: 15px;
+    line-height: 1.35;
+    color: var(--color-text);
+    white-space: nowrap;
+    transition: color 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible,
+.nav-link.is-active {
+    color: var(--color-accent);
+    outline: none;
 }
 
 .title {
@@ -206,6 +230,123 @@ a {
 }
 
 /* =========================================
+   GALLERY PAGES (FILM & DIGITAL) — DESKTOP
+   Left 40% controls + even grid palette,
+   right 60% large selected photo
+   ========================================= */
+.gallery-controls {
+    grid-column: 1;
+    grid-row: 2;
+    padding: 20px 28px 0 40px;
+}
+
+.tier-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+}
+
+.tier-link {
+    font-size: 15px;
+    line-height: 1.35;
+    color: var(--color-text);
+    white-space: nowrap;
+    transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+.tier-link.is-empty {
+    opacity: 0.45;
+}
+
+.tier-link:hover,
+.tier-link:focus-visible,
+.tier-link.is-active {
+    color: var(--color-accent);
+    opacity: 1;
+    outline: none;
+}
+
+.gallery-palette-section {
+    grid-column: 1;
+    grid-row: 3;
+    padding: 24px 28px 56px 40px;
+}
+
+.gallery-palette {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.thumb-btn {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+    overflow: hidden;
+    opacity: 0.52;
+    transition: opacity 0.2s ease;
+}
+
+.thumb-btn:hover,
+.thumb-btn:focus-visible {
+    opacity: 0.85;
+    outline: none;
+}
+
+.thumb-btn.is-active {
+    opacity: 1;
+}
+
+.thumb-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.gallery-stage {
+    grid-column: 2;
+    grid-row: 1 / 4;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 56px;
+}
+
+.stage-img {
+    display: block;
+    max-width: 100%;
+    max-height: 82vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    opacity: 0;
+    transition: opacity 0.26s ease;
+}
+
+.stage-img.is-visible {
+    opacity: 1;
+}
+
+.stage-img[hidden],
+.empty-note[hidden] {
+    display: none;
+}
+
+.empty-note {
+    font-style: italic;
+    font-size: 14.5px;
+    color: var(--color-text);
+    opacity: 0.65;
+}
+
+/* =========================================
    MOBILE / PORTRAIT
    Separate header (primary element occupies 40% from left),
    main content below occupies 100% width,
@@ -213,7 +354,7 @@ a {
    ========================================= */
 @media (orientation: portrait), (max-width: 768px) {
     .layout {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         grid-template-rows: auto auto auto auto;
         gap: 0;
         padding: 0 20px 44px 20px;
@@ -271,5 +412,74 @@ a {
         grid-column: 1;
         grid-row: 4;
         padding: 32px 0 0 0;
+    }
+
+    .site-nav {
+        gap: 12px;
+        margin-bottom: 10px;
+    }
+
+    /* Gallery pages on mobile: photo centered in middle, horizontal carousel below */
+    .gallery-layout {
+        width: 100%;
+        max-width: 100%;
+        height: 100dvh;
+        min-height: 100vh;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto auto minmax(0, 1fr) auto;
+        padding: 0 20px 24px 20px;
+    }
+
+    .gallery-controls {
+        grid-column: 1;
+        grid-row: 2;
+        width: 100%;
+        min-width: 0;
+        padding: 16px 0 0 0;
+    }
+
+    .gallery-stage {
+        grid-column: 1;
+        grid-row: 3;
+        position: static;
+        width: 100%;
+        min-width: 0;
+        height: 100%;
+        min-height: 0;
+        overflow: hidden;
+        padding: 16px 0;
+    }
+
+    .stage-img {
+        max-width: 100%;
+        max-height: 100%;
+    }
+
+    .gallery-palette-section {
+        grid-column: 1;
+        grid-row: 4;
+        width: 100%;
+        min-width: 0;
+        padding: 8px 0 0 0;
+    }
+
+    .gallery-palette {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        width: 100%;
+        max-width: 100%;
+        gap: 10px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        padding: 4px 0;
+    }
+
+    .thumb-btn {
+        flex: 0 0 72px;
+        width: 72px;
+        height: 72px;
+        scroll-snap-align: center;
     }
 }

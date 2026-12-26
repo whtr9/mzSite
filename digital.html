@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>danyawhtr - digital</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Didact+Gothic&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-gallery="digital">
+    <div class="film-grain" aria-hidden="true"></div>
+
+    <div class="layout gallery-layout">
+        <header class="site-header">
+            <div class="header-primary">
+                <nav class="site-nav" aria-label="Main navigation">
+                    <a href="index.html" class="nav-link">slops</a>
+                    <a href="film.html" class="nav-link">film</a>
+                    <a href="digital.html" class="nav-link is-active" aria-current="page">digital</a>
+                </nav>
+                <h1 class="title">Digital:</h1>
+            </div>
+        </header>
+
+        <section class="gallery-controls" aria-label="Digital folders">
+            <nav class="tier-nav" id="tier-nav" aria-label="Folders"></nav>
+        </section>
+
+        <section class="gallery-stage" aria-label="Selected photo">
+            <img src="" alt="" class="stage-img" id="stage-img">
+            <p class="empty-note" id="empty-note" hidden>no photos here yet</p>
+        </section>
+
+        <section class="gallery-palette-section" aria-label="Photos">
+            <div class="gallery-palette" id="gallery-palette" role="list"></div>
+        </section>
+    </div>
+
+    <script src="gallery-data.js"></script>
+    <script src="gallery.js"></script>
+</body>
+</html>
