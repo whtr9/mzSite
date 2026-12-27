@@ -3,48 +3,73 @@ window.GALLERY_DATA = {
         emptyMessage: 'no scans here yet',
         folders: [
             {
-                id: 'tier-1',
-                label: 'tier 1',
-                basePath: 'images/tier 1',
-                thumbPath: 'images/thumbs/tier 1',
+                id: 'forest',
+                label: 'forest',
+                basePath: 'images/forest',
+                thumbPath: 'images/thumbs/forest',
                 files: [
-                    '19_01.jpg',
-                    'Untitled0 (1).jpg',
-                    'Untitled7.jpg',
-                    'Untitled7_01.jpg',
-                    'Untitled10.jpg',
-                    'da1 (1).jpg',
-                    'da1 (3).jpg',
-                    'da1 (10).jpg'
+                    'forest.jpg',
+                    'forest1.jpg',
+                    'forest3.jpg',
+                    'forestAtmosphere.jpg',
+                    'forestBW.jpg',
+                    'forestFir.jpg',
+                    'forestRoad.jpg',
+                    'forestSmth.jpg',
+                    'forestSunset.jpg',
+                    'tree.jpg',
+                    'tree3.jpg',
+                    'tree4.jpg',
+                    'treesSky.jpg'
                 ]
             },
             {
-                id: 'tier-2',
-                label: 'tier 2',
-                basePath: 'images/tier 2',
-                thumbPath: 'images/thumbs/tier 2',
-                files: []
+                id: 'buildings',
+                label: 'buildings',
+                basePath: 'images/buildings',
+                thumbPath: 'images/thumbs/buildings',
+                files: [
+                    'castle.jpg',
+                    'church.jpg',
+                    'church2.jpg',
+                    'cologne2.jpg',
+                    'facade.jpg',
+                    'field.jpg',
+                    'field2.jpg',
+                    'paris1.jpg',
+                    'poland2.jpg',
+                    'tvtower.jpg',
+                    'zoo.jpg'
+                ]
             },
             {
-                id: 'tier-3',
-                label: 'tier 3',
-                basePath: 'images/tier 3',
-                thumbPath: 'images/thumbs/tier 3',
-                files: []
+                id: 'beings',
+                label: 'beings',
+                basePath: 'images/beings',
+                thumbPath: 'images/thumbs/beings',
+                files: [
+                    'birds.jpg',
+                    'child.jpg',
+                    'child2.jpg',
+                    'cow.jpg',
+                    'death.jpg',
+                    'dog.jpg',
+                    'dog2.jpg',
+                    'play.jpg'
+                ]
             },
             {
-                id: 'tier-4',
-                label: 'tier 4',
-                basePath: 'images/tier 4',
-                thumbPath: 'images/thumbs/tier 4',
-                files: []
-            },
-            {
-                id: 'tier-5',
-                label: 'tier 5',
-                basePath: 'images/tier 5',
-                thumbPath: 'images/thumbs/tier 5',
-                files: []
+                id: 'special',
+                label: 'special',
+                basePath: 'images/special',
+                thumbPath: 'images/thumbs/special',
+                files: [
+                    'bazar.jpg',
+                    'cemetery.jpg',
+                    'cologne.jpg',
+                    'fischerTree.jpg',
+                    'poland1.jpg'
+                ]
             }
         ]
     },
@@ -56,7 +81,11 @@ window.GALLERY_DATA = {
                 label: 'canon ixus',
                 basePath: 'images/digital',
                 thumbPath: 'images/thumbs/digital',
-                files: []
+                files: [
+                    'IMG_0671.jpg',
+                    'IMG_0800.jpg',
+                    'IMG_0826~2.jpg'
+                ]
             }
         ]
     }
